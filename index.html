@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d3b66" />
+  <title>AI-Assisted Teleoperation &amp; RCM Multi-Robot Visual Servoing | MedNEXT 2026</title>
+  <meta name="description" content="Interactive poster companion for AI-Assisted Teleoperation and RCM-Constrained Multi-Robot Visual Servoing for Laparoscopic Surgery Assistance (IIT Kharagpur, MedNEXT 2026)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Compact Poster Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-badges">
+        <span class="badge-event">MedNEXT 2026</span>
+        <span class="badge-inst">IIT Kharagpur</span>
+      </div>
+      <h1 class="poster-title">
+        AI-Assisted Teleoperation &amp; RCM-Constrained Multi-Robot Visual Servoing
+      </h1>
+      <p class="poster-subtitle">
+        Markerless SAM2 + Monocular Depth Framework for Laparoscopic Surgery Assistance
+      </p>
+      <p class="poster-authors">
+        <strong>Gaurav Gain</strong><sup>1</sup>, Raviteja Sista<sup>2</sup>, Debdoot Sheet<sup>3</sup>, Subhamoy Mandal<sup>1</sup>
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Primary Interactive "Key Idea" Mode Switcher -->
+    <section class="demo-stage card" aria-labelledby="key-idea-heading">
+      <div class="stage-top">
+        <div class="section-label-row">
+          <span class="section-eyebrow" id="key-idea-heading">Interactive Key Idea Explorer</span>
+          <span class="phase-chip" id="mode-phase-chip">Phase 1 · Gazebo</span>
+        </div>
+
+        <!-- 4 Tappable Pill Tabs -->
+        <div class="pill-switcher" role="tablist" aria-label="Key Idea Demonstration Modes">
+          <button
+            class="pill-tab is-active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="demo-panel"
+            id="tab-imitation"
+            data-mode="imitation"
+            type="button"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            Imitation
+          </button>
+          <button
+            class="pill-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="demo-panel"
+            id="tab-tracking"
+            data-mode="tracking"
+            type="button"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            Tracking
+          </button>
+          <button
+            class="pill-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="demo-panel"
+            id="tab-safezone"
+            data-mode="safezone"
+            type="button"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            Safezone
+          </button>
+          <button
+            class="pill-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="demo-panel"
+            id="tab-multi-robot"
+            data-mode="multi-robot"
+            type="button"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            Multi-Robot
+          </button>
+        </div>
+      </div>
+
+      <!-- Video + Explanation + Live Metric Badges Panel -->
+      <div class="stage-body" id="demo-panel" role="tabpanel" aria-labelledby="tab-imitation">
+        <div class="video-shell">
+          <div class="video-hud">
+            <span class="hud-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="hud-mode-title">1:1 Teleoperation</span>
+            </span>
+            <span class="hud-duration" id="hud-duration">8.9s Demo</span>
+          </div>
+
+          <div class="video-aspect">
+            <div class="video-loader" id="video-loader" aria-hidden="true">
+              <div class="spinner"></div>
+            </div>
+            <video
+              id="demo-video"
+              src="videos/imitation_demo.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+            ></video>
+          </div>
+        </div>
+
+        <div class="mode-info">
+          <p class="mode-explanation" id="mode-explanation">
+            An external camera tracks the surgeon&rsquo;s hand-held instrument in real time without optical markers, using SAM2 and monocular depth to extract its 3D pose. The robot arm mirrors every motion 1:1 via inverse kinematics for intuitive laparoscopic teleoperation.
+          </p>
+
+          <!-- Live Metric Badges Underneath -->
+          <div class="metrics-grid" aria-live="polite">
+            <div class="metric-badge" id="badge-rmse">
+              <span class="metric-label" id="label-rmse">3D RMSE</span>
+              <span class="metric-value" id="val-rmse">5.33 mm</span>
+              <span class="metric-sub" id="sub-rmse">X 2.28 · Y 2.14 · Z 4.32 mm</span>
+            </div>
+
+            <div class="metric-badge" id="badge-rcm">
+              <span class="metric-label" id="label-rcm">RCM Deviation</span>
+              <span class="metric-value" id="val-rcm">99.6% Valid IK</span>
+              <span class="metric-sub" id="sub-rcm">Workspace-clamped 1:1 arm</span>
+            </div>
+
+            <div class="metric-badge" id="badge-fps">
+              <span class="metric-label" id="label-fps">Live FPS</span>
+              <span class="metric-value" id="val-fps">16&ndash;18 FPS</span>
+              <span class="metric-sub" id="sub-fps">r &ge; 0.979 hand-robot sync</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Segmented Poster Explorer (No Endless Vertical Scroll) -->
+    <section class="poster-explorer card" aria-label="Poster Details">
+      <div class="explorer-tabs" role="tablist" aria-label="Poster Sections">
+        <button
+          class="explorer-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-section="results"
+          type="button"
+        >
+          Results
+        </button>
+        <button
+          class="explorer-tab"
+          role="tab"
+          aria-selected="false"
+          data-section="architecture"
+          type="button"
+        >
+          Architecture
+        </button>
+        <button
+          class="explorer-tab"
+          role="tab"
+          aria-selected="false"
+          data-section="overview"
+          type="button"
+        >
+          Abstract &amp; Refs
+        </button>
+      </div>
+
+      <!-- Panel 1: Quantitative Results -->
+      <div class="explorer-panel is-active" id="panel-results">
+        <div class="sub-toggle-row">
+          <span class="sub-toggle-title">Simulation Benchmarks</span>
+          <div class="segmented-mini" role="group" aria-label="Results Phase Toggle">
+            <button class="seg-btn is-active" data-res-phase="p2" type="button">Phase 2: Dual-Robot</button>
+            <button class="seg-btn" data-res-phase="p1" type="button">Phase 1: Single-Arm</button>
+          </div>
+        </div>
+
+        <!-- Phase 2 Results -->
+        <div class="phase-content is-active" id="res-p2">
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <span class="kpi-num">5.33 mm</span>
+              <span class="kpi-desc">R1 3D Imitation RMSE (~40 s)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">80.0%</span>
+              <span class="kpi-desc">R2 View Containment (&le;112 px)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">0.33 mm</span>
+              <span class="kpi-desc">Mean RCM Error (0.93 mm max)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">99.60%</span>
+              <span class="kpi-desc">Valid Lula IK Acceptance</span>
+            </div>
+          </div>
+
+          <div class="bar-compare">
+            <div class="bar-group-title">Phase 2 Axis-Wise Imitation RMSE &amp; Coupling</div>
+            <div class="bar-row">
+              <span class="bar-name">X-Axis RMSE</span>
+              <div class="bar-track"><div class="bar-fill cyan" style="width: 43%"></div></div>
+              <span class="bar-val">2.28 mm</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Y-Axis RMSE</span>
+              <div class="bar-track"><div class="bar-fill cyan" style="width: 40%"></div></div>
+              <span class="bar-val">2.14 mm</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Z-Axis (Depth)</span>
+              <div class="bar-track"><div class="bar-fill navy" style="width: 81%"></div></div>
+              <span class="bar-val">4.32 mm</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">3D Combined</span>
+              <div class="bar-track"><div class="bar-fill navy" style="width: 100%"></div></div>
+              <span class="bar-val">5.33 mm</span>
+            </div>
+          </div>
+
+          <p class="panel-note">
+            <strong>Hysteresis IBVS (~80 s):</strong> R2 activates above <code>112 px</code> and stops inside <code>64 px</code> using only the RTX endoscope feed (no ground truth), keeping 52.2% of frames within <code>64 px</code> and RCM well below <code>3 mm</code> damp / <code>8 mm</code> halt limits.
+          </p>
+        </div>
+
+        <!-- Phase 1 Results -->
+        <div class="phase-content" id="res-p1">
+          <div class="bar-compare">
+            <div class="bar-group-title">Stationary Depth Noise: ZoeDepth vs. DA2 Tiny (Lower is Better)</div>
+            <div class="bar-row">
+              <span class="bar-name">Std-Dev</span>
+              <div class="bar-track dual">
+                <div class="bar-fill cyan" style="width: 20%" title="ZoeDepth 1.84 mm"></div>
+                <div class="bar-fill muted" style="width: 49%" title="DA2 Tiny 4.47 mm"></div>
+              </div>
+              <span class="bar-val">1.84 vs 4.47 mm</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Max &Delta;</span>
+              <div class="bar-track dual">
+                <div class="bar-fill cyan" style="width: 43%"></div>
+                <div class="bar-fill muted" style="width: 100%"></div>
+              </div>
+              <span class="bar-val">3.87 vs 9.06 mm</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Mean &Delta;</span>
+              <div class="bar-track dual">
+                <div class="bar-fill cyan" style="width: 6.4%"></div>
+                <div class="bar-fill muted" style="width: 19.4%"></div>
+              </div>
+              <span class="bar-val">0.58 vs 1.76 mm</span>
+            </div>
+          </div>
+
+          <div class="compact-table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Phase 1 IBVS (640&times;480)</th>
+                  <th>Mov. 1</th>
+                  <th>Mov. 2</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Initial &rarr; Final Error</td>
+                  <td>173.1 &rarr; 59.7 px</td>
+                  <td>225.4 &rarr; 63.1 px</td>
+                </tr>
+                <tr>
+                  <td>Error Reduction</td>
+                  <td>65.5%</td>
+                  <td>72.0%</td>
+                </tr>
+                <tr>
+                  <td>Convergence Time</td>
+                  <td>4.306 s</td>
+                  <td>7.280 s</td>
+                </tr>
+                <tr>
+                  <td>Max RCM Deviation</td>
+                  <td>2.70 mm</td>
+                  <td>3.17 mm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note">
+            ZoeDepth cuts depth jitter by <strong>57&ndash;67%</strong> over DA2 Tiny; IBVS consistently converges inside the &le;64 px target zone (inner 10% of view).
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel 2: Architecture -->
+      <div class="explorer-panel" id="panel-architecture">
+        <div class="sub-toggle-row">
+          <span class="sub-toggle-title">Closed-Loop Pipeline</span>
+          <div class="segmented-mini" role="group" aria-label="Architecture Phase Toggle">
+            <button class="seg-btn is-active" data-arch-phase="p2" type="button">Phase 2: Isaac Sim</button>
+            <button class="seg-btn" data-arch-phase="p1" type="button">Phase 1: Gazebo</button>
+          </div>
+        </div>
+
+        <div class="phase-content is-active" id="arch-p2">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <span class="arch-step">Server 1 · Vision &amp; Flask UI</span>
+              <strong>Dual Perception Streams</strong>
+              <span>Stream 1: External webcam &rarr; SAM2 + Depth (R1 3D pose)<br/>Stream 2: RTX scope &rarr; SAM2 + Depth (2D error &amp; organ dist.)</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">&darr; UDP Pose &amp; Error Telemetry &darr;</div>
+            <div class="arch-split">
+              <div class="arch-node accent">
+                <span class="arch-step">Robot 1 (10 cm Instrument)</span>
+                <strong>1:1 Lula IK Imitation</strong>
+                <span>Clamped workspace mirroring without optical markers</span>
+              </div>
+              <div class="arch-node accent">
+                <span class="arch-step">Robot 2 (Endoscope)</span>
+                <strong>Autonomous IBVS + RCM</strong>
+                <span>64/112 px hysteresis &bull; PhysX Jacobian RCM (3 mm damp / 8 mm halt)</span>
+              </div>
+            </div>
+          </div>
+          <p class="panel-note">
+            <strong>Camera-Only Coordination:</strong> No shared joint states between R1 and R2&mdash;R2 tracks R1&rsquo;s instrument purely from its live RTX endoscope feed.
+          </p>
+        </div>
+
+        <div class="phase-content" id="arch-p1">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <span class="arch-step">Perception · Flask Server</span>
+              <strong>SAM2 Tiny + ZoeDepth / DA2 Tiny + Kalman Filter</strong>
+              <span>Manual tool &amp; organ click-selection extracts smoothed 3D coordinates</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">&darr; UDP Telemetry + Safety Halt (&le;8 cm Warn / &le;4 cm Halt) &darr;</div>
+            <div class="arch-node accent">
+              <span class="arch-step">Dockerized ROS / MoveIt / Gazebo</span>
+              <strong>Single Niryo Ned2 Control</strong>
+              <span>Switches between 1:1 Imitation (MoveIt IK) and Autonomous IBVS + Trocar RCM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Abstract & References -->
+      <div class="explorer-panel" id="panel-overview">
+        <div class="overview-grid">
+          <div class="overview-block">
+            <h3>Clinical Challenge</h3>
+            <p>Laparoscopic surgery demands simultaneous instrument manipulation and camera steering, increasing surgeon workload and assistant dependency.</p>
+          </div>
+          <div class="overview-block">
+            <h3>Contribution</h3>
+            <p>A markerless SAM2 and monocular depth framework scaling from single-arm ROS/Gazebo teleoperation to dual-robot Isaac Sim IBVS under trocar RCM constraints, with 3D organ-proximity alerting.</p>
+          </div>
+          <div class="overview-block">
+            <h3>Future Work</h3>
+            <p>Physical multi-robot deployment, surgical-phantom validation, and quantitative safezone testing.</p>
+          </div>
+        </div>
+
+        <div class="refs-box">
+          <h3>Key References</h3>
+          <ol class="refs-list">
+            <li>M. Huber et al., &ldquo;Homography-based visual servoing with RCM for semi-autonomous robotic endoscope manipulation,&rdquo; <em>Proc. ISMR</em>, 2021, pp. 1&ndash;7.</li>
+            <li>J. Yu et al., &ldquo;SAM 2 in robotic surgery: An empirical evaluation for robustness and generalization,&rdquo; <em>arXiv:2408.04593</em>, 2024.</li>
+            <li>S. F. Bhat et al., &ldquo;ZoeDepth: Zero-shot transfer by combining relative and metric depth,&rdquo; <em>arXiv:2302.12288</em>, 2023.</li>
+            <li>L. Yang et al., &ldquo;Depth Anything V2,&rdquo; <em>Adv. Neural Inf. Process. Syst. (NeurIPS)</em>, vol. 37, 2024.</li>
+          </ol>
+        </div>
+
+        <div class="affil-box">
+          <sup>1</sup>School of Medical Science and Technology &bull; <sup>2</sup>Department of Artificial Intelligence &bull; <sup>3</sup>Department of Electrical Engineering &mdash; Indian Institute of Technology Kharagpur, India
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>MedNEXT 2026 Poster Companion &bull; IIT Kharagpur</span>
+      <a href="#top" class="back-top" id="back-to-top">Top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
